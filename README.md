@@ -100,8 +100,8 @@ https://deyman12.github.io/crypto-forensics-lab/tools.html
 
 - Long-running actions (seed recovery, vanity search)
   run in the background of the panel; output streams in
-  as the tool prints it. There is no cancel button yet:
-  closing the window stops the child process.
+  as the tool prints it, and the Cancel button stops
+  the tool (SIGTERM, then SIGKILL after 3 seconds).
 - Form fields cover each tool's primary actions. Rare
   flags go through the extra-arguments field.
 

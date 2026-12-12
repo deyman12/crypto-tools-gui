@@ -65,6 +65,9 @@ class ToolPanel(QWidget):
             "Extra CLI arguments (optional)")
         self.run_button = QPushButton("Run")
         self.run_button.clicked.connect(self._run)
+        self.cancel_button = QPushButton("Cancel")
+        self.cancel_button.setEnabled(False)
+        self.cancel_button.clicked.connect(self._cancel)
         self.copy_button = QPushButton("Copy output")
         self.copy_button.clicked.connect(
             lambda: QApplication.clipboard().setText(
@@ -74,6 +77,7 @@ class ToolPanel(QWidget):
         self.output.setFont(QFont("monospace"))
         buttons = QHBoxLayout()
         buttons.addWidget(self.run_button)
+        buttons.addWidget(self.cancel_button)
         buttons.addWidget(self.copy_button)
         buttons.addStretch()
         layout.addWidget(self.title)
@@ -176,6 +180,8 @@ class ToolPanel(QWidget):
                                  + "\n")
         self.run_button.setEnabled(False)
         self.run_button.setText("Running...")
+        self.cancel_button.setEnabled(True)
+        self._cancelled = False
         self.process = QProcess(self)
         self.process.setProcessChannelMode(
             QProcess.ProcessChannelMode.MergedChannels)
@@ -193,11 +199,28 @@ class ToolPanel(QWidget):
         self.output.appendPlainText(
             data.decode(errors="replace").rstrip("\n"))
 
+    def _cancel(self):
+        if self.process is None:
+            return
+        self._cancelled = True
+        self.cancel_button.setEnabled(False)
+        self.output.appendPlainText("[cancelling...]")
+        self.process.terminate()
+        # Escalate if the tool ignores SIGTERM.
+        from PySide6.QtCore import QTimer
+        QTimer.singleShot(
+            3000,
+            lambda: self.process and self.process.kill())
+
     def _finished(self, code, _status):
-        self.output.appendPlainText(
-            f"\n[exit code {code}]")
+        if getattr(self, "_cancelled", False):
+            self.output.appendPlainText("[cancelled]")
+        else:
+            self.output.appendPlainText(
+                f"\n[exit code {code}]")
         self.run_button.setEnabled(True)
         self.run_button.setText("Run")
+        self.cancel_button.setEnabled(False)
         self.process = None
 
 

@@ -68,6 +68,32 @@ def test_gui_smoke():
         window.panel.show_tool(tool)
         for index in range(len(tool["actions"])):
             window.panel.action_box.setCurrentIndex(index)
+    # Cancel stops a long-running tool.
+    import shutil
+    import time
+    if shutil.which("vanity-address"):
+        tool = next(t for t in TOOLS
+                    if t["name"] == "vanity-address")
+        window.panel.show_tool(tool)
+        window.panel.inputs["prefix"].setText("zzzzzzzz")
+        window.panel._run()
+        for _ in range(30):
+            app.processEvents()
+            time.sleep(0.1)
+            if window.panel.process is not None:
+                break
+        assert window.panel.process is not None
+        assert window.panel.cancel_button.isEnabled()
+        window.panel._cancel()
+        for _ in range(50):
+            app.processEvents()
+            time.sleep(0.1)
+            if window.panel.process is None:
+                break
+        assert window.panel.process is None
+        assert "[cancelled]" in \
+            window.panel.output.toPlainText()
+        assert window.panel.run_button.isEnabled()
     window.close()
     app.quit()
 
