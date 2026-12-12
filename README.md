@@ -31,7 +31,8 @@ Each release ships single-file executables for Linux,
 Windows, and macOS with all 53 tools bundled inside:
 download `crypto-tools-gui-linux`,
 `crypto-tools-gui-windows.exe`, or
-`crypto-tools-gui-macos` from the
+`crypto-tools-gui-macos.zip` (unzip, then open
+the app) from the
 [releases page](https://github.com/deyman12/crypto-tools-gui/releases)
 and run it. On Linux/macOS: `chmod +x` first.
 

@@ -15,7 +15,7 @@ jobs:
           - os: windows-latest
             asset: crypto-tools-gui-windows.exe
           - os: macos-latest
-            asset: crypto-tools-gui-macos
+            asset: crypto-tools-gui-macos.zip
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -29,15 +29,23 @@ jobs:
       - name: Smoke test bundled tool dispatch
         shell: bash
         run: |
-          exe=$(ls dist/crypto-tools-gui*)
+          if [ -d dist/crypto-tools-gui.app ]; then
+            exe=dist/crypto-tools-gui.app/Contents/MacOS/crypto-tools-gui
+          else
+            exe=$(ls dist/crypto-tools-gui*)
+          fi
           "$exe" --version
           "$exe" --run-tool hash-toolkit sha256 hello
           "$exe" --run-tool diceware-generator --words 6
       - name: Rename asset
         shell: bash
         run: |
-          exe=$(ls dist/crypto-tools-gui*)
-          mv "$exe" "dist/${{ matrix.asset }}"
+          if [ -d dist/crypto-tools-gui.app ]; then
+            cd dist && zip -qr "${{ matrix.asset }}" crypto-tools-gui.app
+          else
+            exe=$(ls dist/crypto-tools-gui*)
+            mv "$exe" "dist/${{ matrix.asset }}"
+          fi
       - name: Upload to release
         uses: softprops/action-gh-release@v2
         with:
