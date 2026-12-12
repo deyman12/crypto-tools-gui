@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-tools-gui"
+version = "1.0.0"
+description = "All 53 crypto production tools in one offline desktop window."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["PySide6-Essentials>=6.6"]
+
+[project.optional-dependencies]
+tools = [
+  "seed-rescue @ git+https://github.com/deyman12/seed-rescue.git",
+  "seedsplit @ git+https://github.com/deyman12/seedsplit.git",
+  "seedforge @ git+https://github.com/deyman12/seedforge.git",
+  "wif-rescue @ git+https://github.com/deyman12/wif-rescue.git",
+  "electrum-seed @ git+https://github.com/deyman12/electrum-seed.git",
+  "shamir-secret @ git+https://github.com/deyman12/shamir-secret.git",
+  "keystore-tool @ git+https://github.com/deyman12/keystore-tool.git",
+  "brainwallet-auditor @ git+https://github.com/deyman12/brainwallet-auditor.git",
+  "chainkeys @ git+https://github.com/deyman12/chainkeys.git",
+  "xpub-toolkit @ git+https://github.com/deyman12/xpub-toolkit.git",
+  "descriptor-toolkit @ git+https://github.com/deyman12/descriptor-toolkit.git",
+  "solana-wallet @ git+https://github.com/deyman12/solana-wallet.git",
+  "monero-address @ git+https://github.com/deyman12/monero-address.git",
+  "vanity-address @ git+https://github.com/deyman12/vanity-address.git",
+  "oniongen @ git+https://github.com/deyman12/oniongen.git",
+  "btc-tx-signer @ git+https://github.com/deyman12/btc-tx-signer.git",
+  "eth-tx-signer @ git+https://github.com/deyman12/eth-tx-signer.git",
+  "sign-message @ git+https://github.com/deyman12/sign-message.git",
+  "psbt-inspector @ git+https://github.com/deyman12/psbt-inspector.git",
+  "htlc-builder @ git+https://github.com/deyman12/htlc-builder.git",
+  "taproot-tree @ git+https://github.com/deyman12/taproot-tree.git",
+  "miniscript-policy @ git+https://github.com/deyman12/miniscript-policy.git",
+  "sigaudit @ git+https://github.com/deyman12/sigaudit.git",
+  "silent-pay @ git+https://github.com/deyman12/silent-pay.git",
+  "bolt11-inspector @ git+https://github.com/deyman12/bolt11-inspector.git",
+  "coinjoin-analyzer @ git+https://github.com/deyman12/coinjoin-analyzer.git",
+  "sealbox @ git+https://github.com/deyman12/sealbox.git",
+  "timecapsule @ git+https://github.com/deyman12/timecapsule.git",
+  "merkle-tree @ git+https://github.com/deyman12/merkle-tree.git",
+  "address-validator @ git+https://github.com/deyman12/address-validator.git",
+  "tx-decoder @ git+https://github.com/deyman12/tx-decoder.git",
+  "descriptor-addresses @ git+https://github.com/deyman12/descriptor-addresses.git",
+  "multisig-address @ git+https://github.com/deyman12/multisig-address.git",
+  "coin-selection @ git+https://github.com/deyman12/coin-selection.git",
+  "diceware-generator @ git+https://github.com/deyman12/diceware-generator.git",
+  "musig2-coordinator @ git+https://github.com/deyman12/musig2-coordinator.git",
+  "frost-dealer @ git+https://github.com/deyman12/frost-dealer.git",
+  "adaptor-swap @ git+https://github.com/deyman12/adaptor-swap.git",
+  "dlc-oracle @ git+https://github.com/deyman12/dlc-oracle.git",
+  "vrf-tool @ git+https://github.com/deyman12/vrf-tool.git",
+  "pedersen-commit @ git+https://github.com/deyman12/pedersen-commit.git",
+  "cardano-address @ git+https://github.com/deyman12/cardano-address.git",
+  "xrp-toolkit @ git+https://github.com/deyman12/xrp-toolkit.git",
+  "cosmos-toolkit @ git+https://github.com/deyman12/cosmos-toolkit.git",
+  "tron-toolkit @ git+https://github.com/deyman12/tron-toolkit.git",
+  "zcash-transparent @ git+https://github.com/deyman12/zcash-transparent.git",
+  "lightning-keys @ git+https://github.com/deyman12/lightning-keys.git",
+  "entropy-auditor @ git+https://github.com/deyman12/entropy-auditor.git",
+  "nonce-bias-detector @ git+https://github.com/deyman12/nonce-bias-detector.git",
+  "puzzle-calculator @ git+https://github.com/deyman12/puzzle-calculator.git",
+  "hash-toolkit @ git+https://github.com/deyman12/hash-toolkit.git",
+  "base-converter @ git+https://github.com/deyman12/base-converter.git",
+  "totp-tool @ git+https://github.com/deyman12/totp-tool.git",
+]
+
+[project.scripts]
+crypto-tools-gui = "crypto_tools_gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
