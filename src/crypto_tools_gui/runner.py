@@ -1,6 +1,9 @@
 """Pure command-building logic, testable without Qt."""
 import re
 import shlex
+import sys
+
+from crypto_tools_gui.dispatch import is_frozen
 
 _FIELD = re.compile(r"\{(\w+)\}")
 
@@ -14,7 +17,11 @@ def build_command(tool, action, values, custom_args=""):
     split into multiple argv items when the token is a
     bare placeholder (e.g. "{pubkeys}").
     """
-    argv = [tool["command"]]
+    if is_frozen():
+        argv = [sys.executable, "--run-tool",
+                tool["command"]]
+    else:
+        argv = [tool["command"]]
     for token in action["argv"]:
         optional = token.startswith("[") and \
             token.endswith("]")

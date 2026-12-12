@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QWidget, QFileDialog)
 
 from crypto_tools_gui.registry import CATEGORIES, TOOLS
+from crypto_tools_gui.dispatch import is_frozen, run_tool
 from crypto_tools_gui.runner import (build_command,
                                      install_command)
 
@@ -89,10 +90,12 @@ class ToolPanel(QWidget):
         self.tool = tool
         self.title.setText(tool["title"])
         self.desc.setText(tool["desc"])
-        installed = shutil.which(tool["command"])
+        installed = is_frozen() or \
+            shutil.which(tool["command"])
         self.status.setText(
             f"Command: {tool['command']}   |   "
-            + ("installed" if installed else
+            + ("bundled" if is_frozen() else
+               "installed" if installed else
                "not installed: " + install_command(tool))
             + f"   |   {tool['repo']}")
         self.action_box.clear()
@@ -159,7 +162,7 @@ class ToolPanel(QWidget):
         argv, stdin_text = build_command(
             self.tool, self._action(), self._values(),
             self.custom.text())
-        if not shutil.which(argv[0]):
+        if not is_frozen() and not shutil.which(argv[0]):
             self.output.setPlainText(
                 f"{argv[0]} is not installed.\n"
                 f"Install it with:\n  "
@@ -262,6 +265,17 @@ class MainWindow(QMainWindow):
 
 
 def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv[1:])
+    if args[:1] == ["--run-tool"]:
+        if len(args) < 2:
+            print("usage: --run-tool <name> [args...]",
+                  file=sys.stderr)
+            return 2
+        return run_tool(args[1], args[2:])
+    if args[:1] in (["--version"], ["-V"]):
+        from crypto_tools_gui import __version__
+        print(f"crypto-tools-gui {__version__}")
+        return 0
     app = QApplication(argv or sys.argv)
     app.setStyleSheet(STYLE)
     window = MainWindow()

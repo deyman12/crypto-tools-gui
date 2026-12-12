@@ -46,6 +46,12 @@ def test_secret_goes_to_stdin_not_argv():
     assert stdin == "aa,bb\n"
 
 
+def test_dispatch_table():
+    from crypto_tools_gui.dispatch import TOOL_MODULES
+    assert set(TOOL_MODULES) == {t["name"] for t in TOOLS}
+    assert len(TOOL_MODULES) == 53
+
+
 def test_gui_smoke():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     try:

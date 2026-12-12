@@ -25,6 +25,30 @@ pip install "crypto-tools-gui[tools] @ git+https://github.com/deyman12/crypto-to
 crypto-tools-gui
 ```
 
+## Executable (no Python needed)
+
+Each release ships single-file executables for Linux,
+Windows, and macOS with all 53 tools bundled inside:
+download `crypto-tools-gui-linux`,
+`crypto-tools-gui-windows.exe`, or
+`crypto-tools-gui-macos` from the
+[releases page](https://github.com/deyman12/crypto-tools-gui/releases)
+and run it. On Linux/macOS: `chmod +x` first.
+
+The same binary doubles as every tool's CLI:
+
+```bash
+./crypto-tools-gui --run-tool hash-toolkit sha256 hello
+./crypto-tools-gui --run-tool seed-rescue check "..."
+```
+
+Build it yourself:
+
+```bash
+pip install ".[tools]" pyinstaller
+python packaging/build_executable.py
+```
+
 ## How it works
 
 - Searchable sidebar grouped by category, one panel per

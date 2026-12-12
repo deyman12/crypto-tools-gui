@@ -1,0 +1,44 @@
+name: Release executable
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: crypto-tools-gui-linux
+          - os: windows-latest
+            asset: crypto-tools-gui-windows.exe
+          - os: macos-latest
+            asset: crypto-tools-gui-macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GUI, all 53 tools, PyInstaller
+        run: pip install ".[tools]" pyinstaller
+      - name: Build executable
+        run: python packaging/build_executable.py
+      - name: Smoke test bundled tool dispatch
+        shell: bash
+        run: |
+          exe=$(ls dist/crypto-tools-gui*)
+          "$exe" --version
+          "$exe" --run-tool hash-toolkit sha256 hello
+          "$exe" --run-tool diceware-generator --words 6
+      - name: Rename asset
+        shell: bash
+        run: |
+          exe=$(ls dist/crypto-tools-gui*)
+          mv "$exe" "dist/${{ matrix.asset }}"
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.asset }}
