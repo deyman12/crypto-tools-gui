@@ -1,4 +1,4 @@
-"""Registry of all 53 production tools.
+"""Registry of all 62 production tools.
 
 Each tool: (name, title, category, description, actions).
 Each action: (label, argv_template, fields, stdin_fields).
@@ -23,11 +23,11 @@ CATEGORIES = [
 ]
 
 
-def _t(name, title, category, desc, actions):
+def _t(name, title, category, desc, actions, repo=None):
     return {"name": name, "title": title,
             "category": category, "desc": desc,
             "command": name,
-            "repo": f"https://github.com/deyman12/{name}",
+            "repo": repo or f"https://github.com/deyman12/{name}",
             "actions": actions}
 
 
@@ -165,6 +165,13 @@ TOOLS = [
            [_f("prefix", "Vanity prefix (optional)")]),
         _a("Verify", ["verify", "{address}"],
            [_f("address", "Onion address")])]),
+    _t("burn-address", "Burn Address", CATEGORIES[1],
+       "Construct provably unspendable burn addresses.",
+       [_a("Construct", ["construct", "--text", "{text}"],
+           [_f("text", "Payload (exactly 20 ASCII chars)")]),
+        _a("Verify", ["verify", "{address}"],
+           [_f("address", "Address")]),
+        _a("Known burn addresses", ["known"])]),
     # --- Signing and Transactions ---
     _t("btc-tx-signer", "BTC Tx Signer", CATEGORIES[2],
        "Build and sign a P2WPKH transaction offline.",
@@ -271,6 +278,13 @@ TOOLS = [
         _a("Prove", ["proof", "{leaves}", "--index", "{index}"],
            [_f("index", "Leaf index", "int", "0"),
             _f("leaves", "Leaves, space-separated")])]),
+    _t("ckks-bootstrap-bench", "CKKS Bootstrap Bench",
+       CATEGORIES[4],
+       "Measure CKKS bootstrap noise growth on the lab's "
+       "pure-Python toy engine.",
+       [_a("Measure", ["measure"]),
+        _a("Reference ladder", ["reference"]),
+        _a("Project budget", ["project"])]),
     # --- Wallet Operations ---
     _t("address-validator", "Address Validator",
        CATEGORIES[5],
@@ -308,6 +322,25 @@ TOOLS = [
                         "--count", "{count}"],
            [_f("words", "Words", "int", "6"),
             _f("count", "Count", "int", "1")])]),
+    _t("kangaroo-solver", "Kangaroo Solver", CATEGORIES[0],
+       "Recover your own key from a known interval with "
+       "BSGS or Pollard kangaroo.",
+       [_a("Solve", ["solve", "--pub", "{pub}",
+                     "--lo", "{lo}", "--hi", "{hi}"],
+           [_f("pub", "Public key (hex or x,y)"),
+            _f("lo", "Interval start"),
+            _f("hi", "Interval end")]),
+        _a("Demo", ["demo"]),
+        _a("Bench", ["bench"])]),
+    _t("hnp-lattice", "HNP Lattice", CATEGORIES[0],
+       "Recover your own key from signatures with biased "
+       "nonces, with an exact Fraction LLL.",
+       [_a("Demo", ["demo"]),
+        _a("Recover", ["recover", "--in", "{input}",
+                       "--bound-bits", "{bits}"],
+           [_f("input", "Signatures JSON file", "file"),
+            _f("bits", "Nonce bound (bits)", "int")]),
+        _a("Bench", ["bench"])]),
     # --- Threshold and Advanced Signing ---
     _t("musig2-coordinator", "MuSig2 Coordinator",
        CATEGORIES[6],
@@ -373,6 +406,27 @@ TOOLS = [
         _a("Add commitments", ["add", "{c1}", "{c2}"],
            [_f("c1", "Commitment 1 (hex)"),
             _f("c2", "Commitment 2 (hex)")])]),
+    _t("seasign", "SeaSign", CATEGORIES[6],
+       "SeaSign isogeny signatures in pure Python.",
+       [_a("Generate keypair", ["keygen"]),
+        _a("Sign message", ["sign", "--key", "{key}",
+                            "--message", "{message}"],
+           [_f("key", "Keypair JSON file", "file"),
+            _f("message", "Message")]),
+        _a("Verify signature", ["verify", "--pub", "{pub}",
+                                "--sig", "{sig}",
+                                "--message", "{message}"],
+           [_f("pub", "Public key JSON file", "file"),
+            _f("sig", "Signature JSON file", "file"),
+            _f("message", "Message")])]),
+    _t("csidh-tool", "CSIDH Tool", CATEGORIES[6],
+       "CSIDH key exchange in pure Python.",
+       [_a("Generate keypair", ["keygen"]),
+        _a("Derive shared secret", ["derive", "--key", "{key}",
+                                    "--pub", "{pub}"],
+           [_f("key", "Keypair JSON file", "file"),
+            _f("pub", "Peer public key JSON file", "file")]),
+        _a("Demo", ["demo"])]),
     # --- Other Chains ---
     _t("cardano-address", "Cardano Address",
        CATEGORIES[7],
@@ -469,6 +523,38 @@ TOOLS = [
            [_f("code", "Code"),
             _f("secret", "Base32 secret", "secret")],
            ["secret"])]),
+    _t("randstorm-audit", "Randstorm Auditor",
+       CATEGORIES[8],
+       "Audit your own keys for Randstorm-vulnerable RNG.",
+       [_a("Audit key by address", ["audit-key", "--address",
+                                    "{address}"],
+           [_f("address", "P2PKH address")]),
+        _a("Keyspace", ["keyspace"]),
+        _a("Info", ["info"])],
+       repo="https://github.com/deyman12/randstorm-auditor"),
+    _t("wallet-dat-audit", "Wallet Dat Auditor",
+       CATEGORIES[8],
+       "Scan your own wallet.dat for the known fake-file "
+       "marker and Berkeley DB sanity.",
+       [_a("Scan", ["scan", "{file}"],
+           [_f("file", "wallet.dat file", "file")]),
+        _a("List strings", ["strings", "{file}"],
+           [_f("file", "wallet.dat file", "file")]),
+        _a("Header", ["header", "{file}"],
+           [_f("file", "wallet.dat file", "file")])],
+       repo="https://github.com/deyman12/wallet-dat-auditor"),
+    _t("coldcard-entropy-auditor", "Coldcard Entropy Auditor",
+       CATEGORIES[8],
+       "Audit your own seed against the vulnerable "
+       "Coldcard firmware entropy model.",
+       [_a("Generate synthetic seed",
+           ["generate", "--device-id", "{device}",
+            "--timer", "{timer}"],
+           [_f("device", "Device ID (hex)"),
+            _f("timer", "SysTick timer value", "int")]),
+        _a("Entropy", ["entropy", "--device-id", "{device}"],
+           [_f("device", "Device ID (hex)")]),
+        _a("Reference", ["reference"])]),
 ]
 
-assert len(TOOLS) == 53, len(TOOLS)
+assert len(TOOLS) == 62, len(TOOLS)

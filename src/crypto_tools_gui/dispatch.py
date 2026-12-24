@@ -1,6 +1,6 @@
 """Run a bundled tool CLI inside this process.
 
-The frozen executable bundles all 53 tool packages.
+The frozen executable bundles all 62 tool packages.
 Panels invoke ``<exe> --run-tool <name> <args...>`` so
 each tool still runs as its own subprocess with its own
 stdin, exactly like the installed CLI.
@@ -62,6 +62,15 @@ TOOL_MODULES = {
     "hash-toolkit": "hash_toolkit.cli",
     "base-converter": "base_converter.cli",
     "totp-tool": "totp_tool.cli",
+    "seasign": "seasign.cli",
+    "randstorm-audit": "randstorm_auditor.cli",
+    "wallet-dat-audit": "wallet_dat_auditor.cli",
+    "csidh-tool": "csidh_tool.cli",
+    "kangaroo-solver": "kangaroo_solver.cli",
+    "hnp-lattice": "hnp_lattice.cli",
+    "ckks-bootstrap-bench": "ckks_bootstrap_bench.cli",
+    "coldcard-entropy-auditor": "coldcard_entropy_auditor.cli",
+    "burn-address": "burn_address.cli",
 }
 
 

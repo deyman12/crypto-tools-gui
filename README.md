@@ -1,6 +1,6 @@
 # Crypto Tools GUI
 
-All 53 crypto production tools in one offline desktop
+All 62 crypto production tools in one offline desktop
 window: wallet recovery, address derivation, signing,
 inspection, encryption, threshold signing, other chains,
 and forensics utilities.
@@ -28,7 +28,7 @@ crypto-tools-gui
 ## Executable (no Python needed)
 
 Each release ships single-file executables for Linux,
-Windows, and macOS with all 53 tools bundled inside:
+Windows, and macOS with all 62 tools bundled inside:
 download `crypto-tools-gui-linux`,
 `crypto-tools-gui-windows.exe`, or
 `crypto-tools-gui-macos.zip` (unzip, then open

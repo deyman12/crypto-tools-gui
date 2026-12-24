@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install GUI, all 53 tools, PyInstaller
+      - name: Install GUI, all 62 tools, PyInstaller
         run: pip install ".[tools]" pyinstaller
       - name: Build executable
         run: python packaging/build_executable.py

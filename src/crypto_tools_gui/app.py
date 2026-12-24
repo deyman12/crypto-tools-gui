@@ -1,4 +1,4 @@
-"""Crypto Tools GUI: all 53 tools in one offline window.
+"""Crypto Tools GUI: all 62 tools in one offline window.
 
 The GUI runs the same CLI commands the tools ship, as
 subprocesses, feeding secret fields through stdin (the
@@ -228,7 +228,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle(
-            "Crypto Tools - 53 offline tools")
+            "Crypto Tools - 62 offline tools")
         self.resize(1100, 720)
         self.search = QLineEdit()
         self.search.setPlaceholderText(

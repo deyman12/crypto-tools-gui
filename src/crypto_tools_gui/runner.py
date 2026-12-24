@@ -48,5 +48,6 @@ def build_command(tool, action, values, custom_args=""):
 
 
 def install_command(tool):
+    repo = tool["repo"].rstrip("/").split("/")[-1]
     return ("pip install git+https://github.com/"
-            f"deyman12/{tool['name']}.git")
+            f"deyman12/{repo}.git")

@@ -1,3 +1,3 @@
-"""Crypto Tools GUI: 53 offline tools, one window."""
+"""Crypto Tools GUI: 62 offline tools, one window."""
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"

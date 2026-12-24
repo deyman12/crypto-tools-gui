@@ -6,9 +6,9 @@ from crypto_tools_gui.runner import build_command
 
 
 def test_registry_complete():
-    assert len(TOOLS) == 53
+    assert len(TOOLS) == 62
     names = [t["name"] for t in TOOLS]
-    assert len(set(names)) == 53
+    assert len(set(names)) == 62
     for tool in TOOLS:
         assert tool["category"] in CATEGORIES
         assert tool["actions"], tool["name"]
@@ -49,7 +49,7 @@ def test_secret_goes_to_stdin_not_argv():
 def test_dispatch_table():
     from crypto_tools_gui.dispatch import TOOL_MODULES
     assert set(TOOL_MODULES) == {t["name"] for t in TOOLS}
-    assert len(TOOL_MODULES) == 53
+    assert len(TOOL_MODULES) == 62
 
 
 def test_gui_smoke():
