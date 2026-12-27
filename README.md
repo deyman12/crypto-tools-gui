@@ -96,6 +96,12 @@ python packaging/build_executable.py
 Full catalog with descriptions:
 https://deyman12.github.io/crypto-forensics-lab/tools.html
 
+## Rescue Kit
+
+The five sharpest self-rescue tools, framed by the
+problem they solve, on one page:
+https://deyman12.github.io/rescue-kit/
+
 ## Limits
 
 - Long-running actions (seed recovery, vanity search)
